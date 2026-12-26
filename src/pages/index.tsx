@@ -137,8 +137,8 @@ function Features(): ReactNode {
 
 function Numbers(): ReactNode {
   const stats = [
-    {value: '~2,180', label: translate({id: 'home.numbers.tests', message: 'tests in the repository, run on every change'})},
-    {value: '184', label: translate({id: 'home.numbers.goldens', message: 'golden reference images, compared pixel by pixel'})},
+    {value: '~5,900', label: translate({id: 'home.numbers.tests', message: 'tests in the repository, run on every change'})},
+    {value: '253', label: translate({id: 'home.numbers.goldens', message: 'golden reference images, compared pixel by pixel'})},
     {value: '170+', label: translate({id: 'home.numbers.demos', message: 'widget demos, each one shown with its code'})},
     {
       value: translate({id: 'home.numbers.startup.value', message: '0.6–0.8 s'}),
