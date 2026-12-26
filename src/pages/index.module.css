@@ -22,8 +22,12 @@
 .heroLogo {
   width: 176px;
   height: 176px;
-  margin-bottom: 1rem;
+  display: block;
   filter: drop-shadow(0 0 40px rgba(255, 140, 60, 0.25));
+}
+
+.heroMark {
+  margin-bottom: 1rem;
 }
 
 .heroTitle {

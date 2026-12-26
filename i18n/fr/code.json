@@ -765,5 +765,47 @@
   },
   "examples.teaches.forge": {
     "message": "une vraie application plus grande (front end et back end)"
+  },
+  "newyear.greeting": {
+    "message": "Bonne année"
+  },
+  "newyear.meta.title": {
+    "message": "Bonne année 2027"
+  },
+  "newyear.meta.description": {
+    "message": "Une carte de vœux avec feu d'artifice, dessinée dans votre navigateur par frus. Écrivez un nom et partagez-la."
+  },
+  "newyear.frame": {
+    "message": "Un feu d'artifice dans un ciel de nuit"
+  },
+  "newyear.failed": {
+    "message": "Ce navigateur ne peut pas dessiner le feu d'artifice. Les vœux comptent quand même !"
+  },
+  "newyear.loading": {
+    "message": "On allume les mèches…"
+  },
+  "newyear.name": {
+    "message": "Pour qui est la carte ?"
+  },
+  "newyear.name.placeholder": {
+    "message": "Un nom"
+  },
+  "newyear.copied": {
+    "message": "Lien copié"
+  },
+  "newyear.copy": {
+    "message": "Copier le lien de la carte"
+  },
+  "newyear.share": {
+    "message": "Partager"
+  },
+  "newyear.about": {
+    "message": "Touchez le ciel pour ajouter une fusée. Le tout est une petite application frus, écrite en Rust et dessinée par votre GPU."
+  },
+  "newyear.source": {
+    "message": "Voir le code"
+  },
+  "newyear.start": {
+    "message": "Créer la vôtre"
   }
 }

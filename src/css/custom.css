@@ -177,3 +177,41 @@ div[class^='announcementBar_'] {
     padding-right: 0.4rem;
   }
 }
+
+/* The holidays. A script in the page's head (docusaurus.config.ts) sets `data-festive` from the
+   first of December to the sixth of January, and `data-wishes` with it for the 2027 new year
+   only, so the hat and the wishes come and go by themselves, with no new build. */
+.wishes-only {
+  display: none;
+}
+
+[data-wishes] .wishes-only {
+  display: inline;
+}
+
+[data-wishes] .wishes-not {
+  display: none;
+}
+
+.navbar__logo,
+.frus-hat {
+  position: relative;
+}
+
+.frus-hat {
+  display: inline-block;
+}
+
+/* On the tip of the blue wing, leaning outwards. The measures are the logo's own, in percent. */
+[data-festive] .navbar__logo::after,
+[data-festive] .frus-hat::after {
+  content: '';
+  position: absolute;
+  left: 71%;
+  top: -13%;
+  width: 40%;
+  aspect-ratio: 120 / 100;
+  background: url('/img/santa-hat.svg') no-repeat center / contain;
+  transform: rotate(14deg);
+  pointer-events: none;
+}

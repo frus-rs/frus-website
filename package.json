@@ -16,7 +16,8 @@
     "swizzle": "docusaurus swizzle",
     "docusaurus": "docusaurus",
     "typecheck": "tsc",
-    "build:playground": "node scripts/build-playground.mjs"
+    "build:playground": "node scripts/build-playground.mjs",
+    "build:greeting": "node scripts/build-greeting.mjs"
   },
   "dependencies": {
     "@codemirror/autocomplete": "6.20.4",

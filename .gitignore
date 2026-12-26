@@ -42,3 +42,7 @@ yarn-error.log*
 
 # The example-shots tool's build.
 /tools/example-shots/target
+
+# The New Year card: built by scripts/build-greeting.mjs.
+/static/greeting-app/pkg
+/greeting/target

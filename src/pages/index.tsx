@@ -17,7 +17,9 @@ function Hero(): ReactNode {
     <header className={styles.hero}>
       <div className={styles.heroGlow} aria-hidden />
       <div className="container">
-        <img className={styles.heroLogo} src={useBaseUrl('/img/logo.png')} alt="" width={176} height={176} />
+        <span className={clsx('frus-hat', styles.heroMark)}>
+          <img className={styles.heroLogo} src={useBaseUrl('/img/logo.png')} alt="" width={176} height={176} />
+        </span>
         <Heading as="h1" className={styles.heroTitle}>
           <Translate id="home.hero.title1">One Rust codebase.</Translate>
           <br />
