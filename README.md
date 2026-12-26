@@ -96,6 +96,20 @@ RUSTDOC_JSON=../frus/target/doc node scripts/gen-playground-api.mjs   # adds eac
 
 A test fails if `api.json` is out of step with the table.
 
+## The New Year card
+
+`/2027` is a card with fireworks, for a name in its address (`/2027?to=Awa`). `greeting/` is the
+frus application that draws it, `static/greeting-app/index.html` hosts it in a frame, and
+`src/pages/2027.tsx` is the page around it. As with the playground, the wasm is not committed:
+
+```sh
+npm run build:greeting    # needs ../frus, the wasm32 target and wasm-bindgen 0.2.129
+cargo test --manifest-path greeting/Cargo.toml
+```
+
+From December 1 to January 6, by the visitor's date, the logo wears a hat and the announcement
+bar carries the wishes, those for 2027 only. A script in `docusaurus.config.ts` marks the page,
+and the end of `src/css/custom.css` does the rest.
 
 ## The rest
 

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>frus New Year card</title>
+    <style>
+      html, body { margin: 0; height: 100%; background: #05070f; overflow: hidden; }
+      /* winit appends its canvas to <body>; it fills the frame. */
+      canvas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <!-- Talks to the page around it: receives { type: 'hello' | 'card', greeting, name }, and answers
+         with { type: 'progress' | 'ready' | 'failed' }. The page shows the words itself meanwhile. -->
+    <script type="module">
+      const say = (message) => parent.postMessage(message, location.origin);
+      // What this frame has last told the page, repeated if the page was not listening yet.
+      let state = null;
+      const announce = (message) => {
+        state = message;
+        say(message);
+      };
+      let app = null;
+      let card = null;
+      addEventListener('message', (event) => {
+        if (event.source !== parent || event.origin !== location.origin) return;
+        if (event.data?.type === 'hello' && state) say(state);
+        if (event.data?.type === 'card') {
+          card = event.data;
+          app?.set_card(card.greeting, card.name);
+        }
+      });
+      // Neither WebGPU nor WebGL 2: the application says so through this event.
+      let failed = false;
+      const fail = () => {
+        failed = true;
+        announce({type: 'failed'});
+      };
+      addEventListener('frus-error', (event) => {
+        event.preventDefault();
+        fail();
+      });
+
+      // The folder of this page, whichever way the server spells its address.
+      const folder = location.pathname.replace(/index\.html$/, '').replace(/\/?$/, '/');
+
+      // Several megabytes: say how far it got. The build writes the real size on <body>
+      // (data-wasm-bytes), since a compressed answer's length says nothing of it.
+      const download = async (url) => {
+        const response = await fetch(url);
+        if (!response.ok) throw new Error(`${url}: ${response.status}`);
+        const total = +document.body.dataset.wasmBytes;
+        if (!response.body || !total) return response.arrayBuffer();
+        const reader = response.body.getReader();
+        const chunks = [];
+        let received = 0;
+        let shown = 0;
+        for (;;) {
+          const {done, value} = await reader.read();
+          if (done) break;
+          chunks.push(value);
+          received += value.length;
+          if (performance.now() - shown > 300) {
+            shown = performance.now();
+            announce({type: 'progress', percent: Math.min(99, Math.floor((received / total) * 100))});
+          }
+        }
+        return new Blob(chunks).arrayBuffer();
+      };
+
+      try {
+        const module = await import(`${folder}pkg/frus_greeting.js`);
+        await module.default({module_or_path: await download(`${folder}pkg/frus_greeting_bg.wasm`)});
+        app = module;
+        if (card) app.set_card(card.greeting, card.name);
+        if (!failed) announce({type: 'ready'});
+      } catch (err) {
+        console.error(err);
+        fail();
+      }
+    </script>
+  </body>
+</html>

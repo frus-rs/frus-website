@@ -48,6 +48,17 @@ const config: Config = {
     },
   },
 
+  headTags: [
+    {
+      // The holidays' touches (src/css/custom.css), by the visitor's date: the logo's hat every
+      // year, the wishes for 2027 once. Before the first paint, so that nothing appears late.
+      tagName: 'script',
+      attributes: {},
+      innerHTML:
+        "(function(){var d=new Date(),y=d.getFullYear(),m=d.getMonth(),e=document.documentElement;if(m===11||(m===0&&d.getDate()<7)){e.setAttribute('data-festive','');if(y===(m?2026:2027))e.setAttribute('data-wishes','')}})()",
+    },
+  ],
+
   stylesheets: [
     'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap',
   ],
@@ -116,10 +127,11 @@ const config: Config = {
       respectPrefersColorScheme: true,
     },
     announcementBar: {
-      id: 'pre-alpha',
+      // The wishes during the holidays, the usual line the rest of the year (src/css/custom.css).
+      id: 'new-year-2027',
       content: fr
-        ? `frus est en pré-alpha : l'API change d'une version à l'autre. <a href="${localeBase}docs/getting-started">Essayez-le</a> et dites-nous ce qui casse.`
-        : `frus is pre-alpha: the API changes between releases. <a href="${localeBase}docs/getting-started">Try it</a> and tell us what breaks.`,
+        ? `<span class="wishes-only">Bonne année 2027 ! frus 0.9.0 est disponible. <a href="${localeBase}2027">Envoyez une carte de vœux</a>, dessinée par frus.</span><span class="wishes-not">frus est en pré-alpha : l'API change d'une version à l'autre. <a href="${localeBase}docs/getting-started">Essayez-le</a> et dites-nous ce qui casse.</span>`
+        : `<span class="wishes-only">Happy New Year 2027! frus 0.9.0 is out. <a href="${localeBase}2027">Send a card</a>, drawn by frus.</span><span class="wishes-not">frus is pre-alpha: the API changes between releases. <a href="${localeBase}docs/getting-started">Try it</a> and tell us what breaks.</span>`,
       backgroundColor: '#1a120b',
       textColor: '#ffd2a8',
       isCloseable: true,
